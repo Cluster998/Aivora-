@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aivora - Free Websites for Local Businesses</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "secondary-fixed": "#dce1ff",
+          "surface-tint": "#1f51da",
+          "primary-fixed": "#dce1ff",
+          "secondary": "#4d5b94",
+          "inverse-primary": "#b6c4ff",
+          "surface-bright": "#faf9f6",
+          "primary-fixed-dim": "#b6c4ff",
+          "on-secondary": "#ffffff",
+          "inverse-surface": "#2f312f",
+          "on-surface-variant": "#434655",
+          "tertiary": "#8c3200",
+          "surface-variant": "#e3e2df",
+          "outline": "#747686",
+          "secondary-container": "#afbefd",
+          "on-error-container": "#93000a",
+          "background": "#faf9f6",
+          "surface-container-lowest": "#ffffff",
+          "on-secondary-fixed-variant": "#35447a",
+          "surface-container-low": "#f4f3f0",
+          "on-tertiary-container": "#ffe0d5",
+          "on-surface": "#1a1c1a",
+          "surface": "#faf9f6",
+          "on-background": "#1a1c1a",
+          "on-secondary-container": "#3d4c83",
+          "on-tertiary-fixed-variant": "#7e2c00",
+          "surface-container-highest": "#e3e2df",
+          "on-secondary-fixed": "#03164d",
+          "surface-dim": "#dbdad7",
+          "secondary-fixed-dim": "#b6c4ff",
+          "tertiary-fixed": "#ffdbce",
+          "tertiary-fixed-dim": "#ffb598",
+          "error": "#ba1a1a",
+          "surface-container-high": "#e9e8e5",
+          "on-primary-container": "#e2e5ff",
+          "on-tertiary-fixed": "#370f00",
+          "outline-variant": "#c4c5d7",
+          "on-primary-fixed": "#001550",
+          "on-primary": "#ffffff",
+          "inverse-on-surface": "#f2f1ee",
+          "surface-container": "#efeeeb",
+          "primary": "#0041c6",
+          "primary-container": "#2d5be3",
+          "tertiary-container": "#b44200",
+          "on-tertiary": "#ffffff",
+          "on-error": "#ffffff",
+          "on-primary-fixed-variant": "#003ab3",
+          "error-container": "#ffdad6"
+        },
+        borderRadius: {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        fontFamily: {
+          "headline": ["Plus Jakarta Sans", "sans-serif"],
+          "body": ["Manrope", "sans-serif"],
+          "label": ["Manrope", "sans-serif"]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  .gradient-text {
+    background: linear-gradient(135deg, #0041c6 0%, #2d5be3 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .btn-gradient {
+    background: linear-gradient(135deg, #0041c6 0%, #2d5be3 100%);
+  }
+  .ambient-shadow {
+    box-shadow: 0 20px 40px rgba(26, 28, 26, 0.06);
+  }
+  .modal-backdrop {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.25s ease;
+  }
+  .faq-answer.open {
+    max-height: 200px;
+  }
+  .faq-icon {
+    transition: transform 0.3s ease;
+  }
+  .faq-icon.open {
+    transform: rotate(45deg);
+  }
+  .step-connector::after {
+    content: '';
+    position: absolute;
+    top: 24px;
+    left: calc(50% + 28px);
+    width: calc(100% - 56px);
+    height: 1px;
+    background: linear-gradient(90deg, #0041c6 0%, #b6c4ff 100%);
+    opacity: 0.3;
+  }
+  @media (max-width: 767px) {
+    .step-connector::after { display: none; }
+  }
+</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+<!-- ======= TOP NAVIGATION ======= -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] font-['Plus_Jakarta_Sans'] font-medium antialiased">
+  <div class="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
+    <a class="text-2xl font-black tracking-tighter text-on-surface hover:opacity-80 transition-opacity" href="#">Aivora</a>
+    <div class="hidden md:flex items-center gap-8">
+      <a class="text-on-surface-variant hover:text-primary transition-colors" href="#how-it-works">How It Works</a>
+      <a class="text-on-surface-variant hover:text-primary transition-colors" href="#whats-included">What's Included</a>
+      <a class="text-on-surface-variant hover:text-primary transition-colors" href="#pricing">Pricing</a>
+      <a class="text-on-surface-variant hover:text-primary transition-colors" href="#faq">FAQ</a>
+    </div>
+    <button onclick="openModal()" class="hidden md:inline-flex items-center justify-center px-6 py-2.5 rounded-full btn-gradient text-on-primary font-bold hover:shadow-[0_10px_30px_rgba(45,91,227,0.3)] transition-all duration-300 transform hover:-translate-y-0.5">
+      Get Your Free Website
+    </button>
+    <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden text-on-surface p-2">
+      <span class="material-symbols-outlined" id="menuIcon">menu</span>
+    </button>
+  </div>
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="hidden md:hidden bg-surface/95 backdrop-blur-xl border-t border-outline-variant/10 px-8 py-6 flex flex-col gap-5">
+    <a class="text-on-surface-variant hover:text-primary transition-colors font-medium" href="#how-it-works" onclick="closeMobileMenu()">How It Works</a>
+    <a class="text-on-surface-variant hover:text-primary transition-colors font-medium" href="#whats-included" onclick="closeMobileMenu()">What's Included</a>
+    <a class="text-on-surface-variant hover:text-primary transition-colors font-medium" href="#pricing" onclick="closeMobileMenu()">Pricing</a>
+    <a class="text-on-surface-variant hover:text-primary transition-colors font-medium" href="#faq" onclick="closeMobileMenu()">FAQ</a>
+    <button onclick="openModal(); closeMobileMenu();" class="inline-flex items-center justify-center px-6 py-3 rounded-full btn-gradient text-on-primary font-bold hover:shadow-[0_10px_30px_rgba(45,91,227,0.3)] transition-all duration-300 mt-2">
+      Get Your Free Website
+    </button>
+  </div>
+</nav>
+
+<!-- ======= HERO SECTION ======= -->
+<section class="pt-40 pb-24 px-6 md:px-8 max-w-7xl mx-auto overflow-hidden">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+    <div class="max-w-2xl">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-low text-primary font-label text-sm font-bold tracking-wide uppercase mb-8 border border-outline-variant/15">
+        <span class="material-symbols-outlined text-[18px]">sell</span>
+        100% Free Website Build
+      </div>
+      <h1 class="font-headline text-5xl lg:text-6xl font-extrabold tracking-[-0.02em] leading-[1.1] mb-6 text-on-surface">
+        We Build Your Business Website <br/><span class="gradient-text">For Free.</span>
+      </h1>
+      <p class="text-lg text-on-surface-variant mb-10 leading-relaxed max-w-xl">
+        Aivora builds professional websites for local businesses at zero cost. You just pay a small monthly fee to keep it live, secure, and updated.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 mb-10">
+        <button onclick="openModal()" class="inline-flex items-center justify-center px-8 py-4 rounded-xl btn-gradient text-on-primary font-bold text-lg hover:shadow-[0_10px_30px_rgba(45,91,227,0.3)] transition-all duration-300 transform hover:-translate-y-0.5 w-full sm:w-auto">
+          Get My Free Website
+        </button>
+        <a href="#how-it-works" class="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-surface-container-high text-primary font-bold text-lg hover:bg-surface-container transition-colors w-full sm:w-auto">
+          See How It Works
+        </a>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium text-on-surface-variant">
+        <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-primary text-[20px]">check_circle</span> No setup fee</span>
+        <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-primary text-[20px]">check_circle</span> No contracts</span>
+        <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-primary text-[20px]">check_circle</span> Cancel anytime</span>
+      </div>
+    </div>
+    <div class="relative lg:ml-10">
+      <div class="absolute inset-0 bg-primary/5 rounded-[40px] transform rotate-3 scale-105 -z-10"></div>
+      <img alt="Mockup of a website on laptop and phone" class="rounded-[24px] ambient-shadow w-full object-cover aspect-[4/3] border border-outline-variant/10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCh5y_AQv4AmkytW1t4CyjjFGj5VaTUt292e3Gj34qFP4j4n3GE1pii3vzFfusLzcnUoO4wrGfLEsJV2T7qqqlxapd8ZpD067JoSkYC45IZRU_mK6vUBJwvn5Ce1UL2Hs9rA5nrlGhWl2bGm9sl6pXe3J9dWBvkkh6djUJJJtLl5uUoPqt_Mp7_YCmw7nKoG6Z3hpPOUn-Z8_4cvRUiOcurbNEm7xZ5VYbZ9FtXmIo2gD6FAlhBGmhwfv8F0w0_cy7NTAOAWKkNmok"/>
+    </div>
+  </div>
+</section>
+
+<!-- ======= TRUST BAR ======= -->
+<section class="py-12 bg-surface-container-lowest border-y border-outline-variant/15">
+  <div class="max-w-7xl mx-auto px-6 md:px-8 text-center">
+    <p class="font-label text-sm uppercase tracking-[0.05em] text-on-surface-variant font-bold mb-8">Trusted by local businesses everywhere</p>
+    <div class="flex flex-wrap justify-center items-center gap-12 opacity-60 grayscale">
+      <span class="font-headline font-bold text-xl">City Dental</span>
+      <span class="font-headline font-bold text-xl">The Barber Room</span>
+      <span class="font-headline font-bold text-xl">Elite Plumbers</span>
+      <span class="font-headline font-bold text-xl">Bloom Florists</span>
+      <span class="font-headline font-bold text-xl">Apex Fitness</span>
+    </div>
+  </div>
+</section>
+
+<!-- ======= HOW IT WORKS ======= -->
+<section class="py-24 bg-surface-container-low px-6 md:px-8" id="how-it-works">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container text-primary font-label text-sm font-bold tracking-wide uppercase mb-6 border border-outline-variant/15">
+        <span class="material-symbols-outlined text-[18px]">route</span>
+        Simple Process
+      </div>
+      <h2 class="font-headline text-3xl md:text-4xl font-extrabold tracking-[-0.02em] text-on-surface mb-4">Your website in 4 easy steps</h2>
+      <p class="text-on-surface-variant text-lg">We've made it as simple as possible. No tech knowledge needed.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+      <!-- Step 1 -->
+      <div class="relative step-connector">
+        <div class="bg-surface-container-lowest p-8 rounded-[24px] ambient-shadow border border-outline-variant/10 h-full">
+          <div class="w-12 h-12 rounded-full btn-gradient text-on-primary flex items-center justify-center mb-6 font-headline font-black text-lg">1</div>
+          <h3 class="font-headline font-bold text-xl mb-3 text-on-surface">Fill the Form</h3>
+          <p class="text-on-surface-variant">Tell us about your business in 2 minutes. No commitment, just a quick intro.</p>
+        </div>
+      </div>
+      <!-- Step 2 -->
+      <div class="relative step-connector">
+        <div class="bg-surface-container-lowest p-8 rounded-[24px] ambient-shadow border border-outline-variant/10 h-full">
+          <div class="w-12 h-12 rounded-full btn-gradient text-on-primary flex items-center justify-center mb-6 font-headline font-black text-lg">2</div>
+          <h3 class="font-headline font-bold text-xl mb-3 text-on-surface">Onboarding Call</h3>
+          <p class="text-on-surface-variant">We'll schedule a free 20-minute call to learn your brand, goals, and style.</p>
+        </div>
+      </div>
+      <!-- Step 3 -->
+      <div class="relative step-connector">
+        <div class="bg-surface-container-lowest p-8 rounded-[24px] ambient-shadow border border-outline-variant/10 h-full">
+          <div class="w-12 h-12 rounded-full btn-gradient text-on-primary flex items-center justify-center mb-6 font-headline font-black text-lg">3</div>
+          <h3 class="font-headline font-bold text-xl mb-3 text-on-surface">We Build It</h3>
+          <p class="text-on-surface-variant">Our team designs and builds your website — live within 7–10 business days.</p>
+        </div>
+      </div>
+      <!-- Step 4 -->
+      <div class="relative">
+        <div class="bg-surface-container-lowest p-8 rounded-[24px] ambient-shadow border border-outline-variant/10 h-full">
+          <div class="w-12 h-12 rounded-full btn-gradient text-on-primary flex items-center justify-center mb-6 font-headline font-black text-lg">4</div>
+          <h3 class="font-headline font-bold text-xl mb-3 text-on-surface">You Go Live</h3>
+          <p class="text-on-surface-variant">Your website is live. We handle everything — updates, security, and hosting.</p>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-12">
+      <button onclick="openModal()" class="inline-flex items-center justify-center px-8 py-4 rounded-xl btn-gradient text-on-primary font-bold text-lg hover:shadow-[0_10px_30px_rgba(45,91,227,0.3)] transition-all duration-300 transform hover:-translate-y-0.5">
+        Start the Process
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ======= WHAT'S INCLUDED ======= -->
+<section class="py-24 bg-surface px-6 md:px-8" id="whats-included">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <h2 class="font-headline text-3xl md:text-4xl font-extrabold tracking-[-0.02em] text-on-surface mb-4">Everything you need to succeed online</h2>
+      <p class="text-on-surface-variant text-lg">We handle the tech so you can focus on your business.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="bg-surface-container-lowest p-8 rounded-[24px] ambient-shadow border border-outline-variant/10 hover:-translate-y-1 transition-transform duration-300">
+        <div class="w-12 h-12 rounded-xl bg-primary-container/20 text-primary flex items-center justify-center mb-6">
+          <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">design_services</span>
+        </div>
+        <h3 class="font-headline font-bold text-xl mb-3 text-on-surface">Custom Design</h3>
+        <p class="text-on-surface-variant">A beautiful, modern website designed specifically for your brand and target audience.</p>
+      </div>
+      <div class="bg-surface-container-lowest p-8 rounded-[24px] ambient-shadow border border-outline-variant/10 hover:-translate-y-1 transition-transform duration-300">
+        <div class="w-12 h-12 rounded-xl bg-primary-container/20 text-primary flex items-center justify-center mb-6">
+          <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">smartphone</span>
+        </div>
+        <h3 class="font-headline font-bold text-xl mb-3 text-on-surface">Mobile Friendly</h3>
+        <p class="text-on-surface-variant">Looks perfect on phones, tablets, and desktops. Essential for local customers on the go.</p>
+      </div>
+      <div class="bg-surface-container-lowest p-8 rounded-[24px] ambient-shadow border border-outline-variant/10 hover:-translate-y-1 transition-transform duration-300">
+        <div class="w-12 h-12 rounded-xl bg-primary-container/20 text-primary flex items-center justify-center mb-6">
+          <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">search</span>
+        </div>
+        <h3 class="font-headline font-bold text-xl mb-3 text-on-surface">Google Ready (SEO)</h3>
+        <p class="text-on-surface-variant">Built with best practices so local customers can actually find you when they search.</p>
+      </div>
+      <div class="bg-surface-container-lowest p-8 rounded-[24px] ambient-shadow border border-outline-variant/10 hover:-translate-y-1 transition-transform duration-300">
+        <div class="w-12 h-12 rounded-xl bg-primary-container/20 text-primary flex items-center justify-center mb-6">
+          <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">cloud</span>
+        </div>
+        <h3 class="font-headline font-bold text-xl mb-3 text-on-surface">Fast &amp; Secure Hosting</h3>
+        <p class="text-on-surface-variant">Lightning-fast servers with SSL certificates included to keep your customer data safe.</p>
+      </div>
+      <div class="bg-surface-container-lowest p-8 rounded-[24px] ambient-shadow border border-outline-variant/10 hover:-translate-y-1 transition-transform duration-300">
+        <div class="w-12 h-12 rounded-xl bg-primary-container/20 text-primary flex items-center justify-center mb-6">
+          <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">edit</span>
+        </div>
+        <h3 class="font-headline font-bold text-xl mb-3 text-on-surface">Unlimited Edits</h3>
+        <p class="text-on-surface-variant">Need to change hours or update prices? Just email us, and we handle the updates for you.</p>
+      </div>
+      <div class="bg-surface-container-lowest p-8 rounded-[24px] ambient-shadow border border-outline-variant/10 hover:-translate-y-1 transition-transform duration-300">
+        <div class="w-12 h-12 rounded-xl bg-primary-container/20 text-primary flex items-center justify-center mb-6">
+          <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">support_agent</span>
+        </div>
+        <h3 class="font-headline font-bold text-xl mb-3 text-on-surface">Dedicated Support</h3>
+        <p class="text-on-surface-variant">Real human support, always available. No endless phone menus or unhelpful chatbots.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= PRICING ======= -->
+<section class="py-24 bg-surface-container-low px-6 md:px-8" id="pricing">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container text-primary font-label text-sm font-bold tracking-wide uppercase mb-6 border border-outline-variant/15">
+        <span class="material-symbols-outlined text-[18px]">payments</span>
+        Simple Pricing
+      </div>
+      <h2 class="font-headline text-3xl md:text-4xl font-extrabold tracking-[-0.02em] text-on-surface mb-4">The build is free. Always.</h2>
+      <p class="text-on-surface-variant text-lg">You only pay a small monthly fee to keep your site live, secure, and supported.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+      <!-- Starter Plan -->
+      <div class="bg-surface-container-lowest p-8 rounded-[24px] ambient-shadow border border-outline-variant/10 flex flex-col">
+        <div class="mb-6">
+          <h3 class="font-headline font-bold text-xl mb-1 text-on-surface">Starter</h3>
+          <p class="text-on-surface-variant text-sm mb-6">For brand-new businesses just getting online.</p>
+          <div class="flex items-end gap-1 mb-1">
+            <span class="font-headline text-4xl font-black text-on-surface">$29</span>
+            <span class="text-on-surface-variant mb-1">/month</span>
+          </div>
+          <p class="text-primary text-sm font-bold">Website build: FREE</p>
+        </div>
+        <ul class="flex flex-col gap-3 mb-8 flex-1">
+          <li class="flex items-start gap-2 text-on-surface-variant text-sm"><span class="material-symbols-outlined text-primary text-[18px] mt-0.5">check_circle</span> 5-page website</li>
+          <li class="flex items-start gap-2 text-on-surface-variant text-sm"><span class="material-symbols-outlined text-primary text-[18px] mt-0.5">check_circle</span> Mobile responsive</li>
+          <li class="flex items-start gap-2 text-on-surface-variant text-sm"><span class="material-symbols-outlined text-primary text-[18px] mt-0.5">check_circle</span> SSL certificate</li>
+          <li class="flex items-start gap-2 text-on-surface-variant text-sm"><span class="material-symbols-outlined text-primary text-[18px] mt-0.5">check_circle</span> 2 edits/month</li>
+          <li class="flex items-start gap-2 text-on-surface-variant text-sm"><span class="material-symbols-outlined text-primary text-[18px] mt-0.5">check_circle</span> Email support</li>
+        </ul>
+        <button onclick="openModal('Starter')" class="w-full py-3 rounded-xl bg-surface-container-high text-primary font-bold hover:bg-surface-container transition-colors">
+          Get Started Free
+        </button>
+      </div>
+      <!-- Growth Plan (Popular) -->
+      <div class="bg-primary p-8 rounded-[24px] shadow-[0_20px_50px_rgba(0,65,198,0.25)] flex flex-col relative overflow-hidden">
+        <div class="absolute top-0 right-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 24px 24px; width: 100%; height: 100%;"></div>
+        <div class="absolute top-4 right-4 bg-surface-container-lowest text-primary text-xs font-black px-3 py-1 rounded-full">Most Popular</div>
+        <div class="mb-6 relative z-10">
+          <h3 class="font-headline font-bold text-xl mb-1 text-on-primary">Growth</h3>
+          <p class="text-primary-fixed-dim text-sm mb-6">Perfect for established local businesses.</p>
+          <div class="flex items-end gap-1 mb-1">
+            <span class="font-headline text-4xl font-black text-on-primary">$59</span>
+            <span class="text-primary-fixed-dim mb-1">/month</span>
+          </div>
+          <p class="text-primary-fixed-dim text-sm font-bold">Website build: FREE</p>
+        </div>
+        <ul class="flex flex-col gap-3 mb-8 flex-1 relative z-10">
+          <li class="flex items-start gap-2 text-primary-fixed-dim text-sm"><span class="material-symbols-outlined text-on-primary text-[18px] mt-0.5">check_circle</span> 10-page website</li>
+          <li class="flex items-start gap-2 text-primary-fixed-dim text-sm"><span class="material-symbols-outlined text-on-primary text-[18px] mt-0.5">check_circle</span> Contact form + booking</li>
+          <li class="flex items-start gap-2 text-primary-fixed-dim text-sm"><span class="material-symbols-outlined text-on-primary text-[18px] mt-0.5">check_circle</span> Google Analytics</li>
+          <li class="flex items-start gap-2 text-primary-fixed-dim text-sm"><span class="material-symbols-outlined text-on-primary text-[18px] mt-0.5">check_circle</span> Unlimited edits</li>
+          <li class="flex items-start gap-2 text-primary-fixed-dim text-sm"><span class="material-symbols-outlined text-on-primary text-[18px] mt-0.5">check_circle</span> Priority support</li>
+          <li class="flex items-start gap-2 text-primary-fixed-dim text-sm"><span class="material-symbols-outlined text-on-primary text-[18px] mt-0.5">check_circle</span> Local SEO setup</li>
+        </ul>
+        <button onclick="openModal('Growth')" class="w-full py-3 rounded-xl bg-surface-container-lowest text-primary font-bold hover:shadow-[0_10px_30px_rgba(255,255,255,0.2)] transition-all relative z-10">
+          Get Started Free
+        </button>
+      </div>
+      <!-- Pro Plan -->
+      <div class="bg-surface-container-lowest p-8 rounded-[24px] ambient-shadow border border-outline-variant/10 flex flex-col">
+        <div class="mb-6">
+          <h3 class="font-headline font-bold text-xl mb-1 text-on-surface">Pro</h3>
+          <p class="text-on-surface-variant text-sm mb-6">For businesses ready to dominate their local market.</p>
+          <div class="flex items-end gap-1 mb-1">
+            <span class="font-headline text-4xl font-black text-on-surface">$99</span>
+            <span class="text-on-surface-variant mb-1">/month</span>
+          </div>
+          <p class="text-primary text-sm font-bold">Website build: FREE</p>
+        </div>
+        <ul class="flex flex-col gap-3 mb-8 flex-1">
+          <li class="flex items-start gap-2 text-on-surface-variant text-sm"><span class="material-symbols-outlined text-primary text-[18px] mt-0.5">check_circle</span> Unlimited pages</li>
+          <li class="flex items-start gap-2 text-on-surface-variant text-sm"><span class="material-symbols-outlined text-primary text-[18px] mt-0.5">check_circle</span> E-commerce ready</li>
+          <li class="flex items-start gap-2 text-on-surface-variant text-sm"><span class="material-symbols-outlined text-primary text-[18px] mt-0.5">check_circle</span> Advanced SEO + blog</li>
+          <li class="flex items-start gap-2 text-on-surface-variant text-sm"><span class="material-symbols-outlined text-primary text-[18px] mt-0.5">check_circle</span> Unlimited edits</li>
+          <li class="flex items-start gap-2 text-on-surface-variant text-sm"><span class="material-symbols-outlined text-primary text-[18px] mt-0.5">check_circle</span> Dedicated manager</li>
+          <li class="flex items-start gap-2 text-on-surface-variant text-sm"><span class="material-symbols-outlined text-primary text-[18px] mt-0.5">check_circle</span> Monthly reports</li>
+        </ul>
+        <button onclick="openModal('Pro')" class="w-full py-3 rounded-xl bg-surface-container-high text-primary font-bold hover:bg-surface-container transition-colors">
+          Get Started Free
+        </button>
+      </div>
+    </div>
+    <p class="text-center text-on-surface-variant text-sm mt-8">All plans include a free website build · No contracts · Cancel anytime</p>
+  </div>
+</section>
+
+<!-- ======= FAQ ======= -->
+<section class="py-24 bg-surface px-6 md:px-8" id="faq">
+  <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-16">
+      <h2 class="font-headline text-3xl md:text-4xl font-extrabold tracking-[-0.02em] text-on-surface mb-4">Frequently asked questions</h2>
+      <p class="text-on-surface-variant text-lg">Everything you need to know before getting started.</p>
+    </div>
+    <div id="faqContainer" class="flex flex-col gap-3">
+      <!-- FAQ items injected by JS -->
+    </div>
+    <div class="text-center mt-12">
+      <p class="text-on-surface-variant mb-4">Still have questions?</p>
+      <a href="https://www.instagram.com/aivora_businesses?igsh=NnRlanpqOTk2bjA2&utm_source=qr" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-primary font-bold hover:underline">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        @aivora_businesses
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ======= FINAL CTA ======= -->
+<section class="py-24 bg-primary text-on-primary px-6 md:px-8 overflow-hidden relative">
+  <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 32px 32px;"></div>
+  <div class="max-w-4xl mx-auto text-center relative z-10">
+    <h2 class="font-headline text-4xl md:text-5xl font-extrabold tracking-[-0.02em] mb-6">Your competitors have a website.<br/>Do you?</h2>
+    <p class="text-primary-fixed-dim text-xl mb-10 max-w-2xl mx-auto">Stop losing customers to businesses with a stronger online presence. Let's get your professional website live.</p>
+    <button onclick="openModal()" class="inline-flex items-center justify-center px-10 py-5 rounded-full bg-surface-container-lowest text-primary font-bold text-lg hover:shadow-[0_10px_30px_rgba(255,255,255,0.2)] transition-all duration-300 transform hover:-translate-y-1">
+      Get My Free Website Now
+    </button>
+  </div>
+</section>
+
+<!-- ======= FOOTER ======= -->
+<footer class="w-full pt-20 pb-10 bg-slate-950 dark:bg-black font-['Manrope'] text-sm tracking-wide text-indigo-400">
+  <div class="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-4 gap-12 border-t border-white/5">
+    <div class="md:col-span-1">
+      <div class="text-xl font-black text-white tracking-tighter mb-4">Aivora</div>
+      <p class="text-slate-400 mb-4">Handcrafted for local growth.</p>
+      <a href="https://www.instagram.com/aivora_businesses?igsh=NnRlanpqOTk2bjA2&utm_source=qr" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-slate-400 hover:text-white transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        @aivora_businesses
+      </a>
+    </div>
+    <div class="md:col-span-3 flex flex-wrap gap-8 md:justify-end">
+      <a class="text-slate-400 hover:text-white transition-colors" href="#">Privacy</a>
+      <a class="text-slate-400 hover:text-white transition-colors" href="#">Terms</a>
+      <a class="text-slate-400 hover:text-white transition-colors" href="https://www.instagram.com/aivora_businesses?igsh=NnRlanpqOTk2bjA2&utm_source=qr" target="_blank" rel="noopener">Contact</a>
+      <a class="text-slate-400 hover:text-white transition-colors" href="https://www.instagram.com/aivora_businesses?igsh=NnRlanpqOTk2bjA2&utm_source=qr" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-8 mt-12 text-slate-500">
+    © 2024 Aivora. Handcrafted for local growth.
+  </div>
+</footer>
+
+<!-- ======= LEAD CAPTURE MODAL ======= -->
+<div id="modal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 hidden">
+  <!-- Backdrop -->
+  <div class="absolute inset-0 bg-on-surface/40 modal-backdrop" onclick="closeModal()"></div>
+  <!-- Modal panel -->
+  <div class="relative bg-surface-container-lowest rounded-[28px] ambient-shadow w-full max-w-lg p-8 md:p-10 max-h-[90vh] overflow-y-auto">
+    <button onclick="closeModal()" class="absolute top-5 right-5 text-on-surface-variant hover:text-on-surface transition-colors">
+      <span class="material-symbols-outlined text-[28px]">close</span>
+    </button>
+
+    <!-- Default state -->
+    <div id="formContent">
+      <div class="mb-7">
+        <h2 class="font-headline text-2xl md:text-3xl font-extrabold tracking-[-0.02em] text-on-surface mb-2">Get your free website</h2>
+        <p class="text-on-surface-variant">We'll be in touch within 24 hours to schedule your onboarding call.</p>
+      </div>
+
+      <div class="flex flex-col gap-5">
+        <!-- Name -->
+        <div>
+          <label class="font-label text-xs font-bold uppercase tracking-[0.05em] text-on-surface-variant mb-2 block">Your Name *</label>
+          <input id="field-name" type="text" placeholder="Jane Smith" class="w-full bg-surface-container-high rounded-xl px-4 py-3 text-on-surface placeholder:text-on-surface-variant/50 outline-none focus:ring-2 focus:ring-primary/40 transition-all border border-transparent focus:border-primary/20 font-body"/>
+        </div>
+        <!-- Business Name -->
+        <div>
+          <label class="font-label text-xs font-bold uppercase tracking-[0.05em] text-on-surface-variant mb-2 block">Business Name *</label>
+          <input id="field-business" type="text" placeholder="Jane's Florist" class="w-full bg-surface-container-high rounded-xl px-4 py-3 text-on-surface placeholder:text-on-surface-variant/50 outline-none focus:ring-2 focus:ring-primary/40 transition-all border border-transparent focus:border-primary/20 font-body"/>
+        </div>
+        <!-- Business Type -->
+        <div>
+          <label class="font-label text-xs font-bold uppercase tracking-[0.05em] text-on-surface-variant mb-2 block">Type of Business</label>
+          <select id="field-type" class="w-full bg-surface-container-high rounded-xl px-4 py-3 text-on-surface outline-none focus:ring-2 focus:ring-primary/40 transition-all border border-transparent focus:border-primary/20 font-body">
+            <option value="">Select your industry…</option>
+            <option>Restaurant / Café</option>
+            <option>Hair Salon / Barber</option>
+            <option>Dental / Medical</option>
+            <option>Plumber / Trades</option>
+            <option>Gym / Fitness</option>
+            <option>Retail Shop</option>
+            <option>Legal / Solicitor</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <!-- Email -->
+        <div>
+          <label class="font-label text-xs font-bold uppercase tracking-[0.05em] text-on-surface-variant mb-2 block">Email Address *</label>
+          <input id="field-email" type="email" placeholder="jane@janesflorist.co.uk" class="w-full bg-surface-container-high rounded-xl px-4 py-3 text-on-surface placeholder:text-on-surface-variant/50 outline-none focus:ring-2 focus:ring-primary/40 transition-all border border-transparent focus:border-primary/20 font-body"/>
+        </div>
+        <!-- Phone -->
+        <div>
+          <label class="font-label text-xs font-bold uppercase tracking-[0.05em] text-on-surface-variant mb-2 block">Phone Number</label>
+          <input id="field-phone" type="tel" placeholder="+44 7700 900000" class="w-full bg-surface-container-high rounded-xl px-4 py-3 text-on-surface placeholder:text-on-surface-variant/50 outline-none focus:ring-2 focus:ring-primary/40 transition-all border border-transparent focus:border-primary/20 font-body"/>
+        </div>
+        <!-- Message -->
+        <div>
+          <label class="font-label text-xs font-bold uppercase tracking-[0.05em] text-on-surface-variant mb-2 block">Anything else? <span class="font-normal normal-case tracking-normal">(optional)</span></label>
+          <textarea id="field-message" rows="3" placeholder="Tell us anything helpful about your business or goals…" class="w-full bg-surface-container-high rounded-xl px-4 py-3 text-on-surface placeholder:text-on-surface-variant/50 outline-none focus:ring-2 focus:ring-primary/40 transition-all border border-transparent focus:border-primary/20 font-body resize-none"></textarea>
+        </div>
+
+        <!-- Error message -->
+        <div id="formError" class="hidden bg-error-container text-on-error-container rounded-xl px-4 py-3 text-sm font-medium"></div>
+
+        <!-- Submit -->
+        <button id="submitBtn" onclick="submitLead()" class="w-full py-4 rounded-xl btn-gradient text-on-primary font-bold text-lg hover:shadow-[0_10px_30px_rgba(45,91,227,0.3)] transition-all duration-300 transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+          <span id="submitLabel">Claim My Free Website</span>
+          <span id="submitSpinner" class="hidden material-symbols-outlined animate-spin text-[20px]">progress_activity</span>
+        </button>
+        <p class="text-center text-on-surface-variant text-xs">No credit card. No contracts. Cancel anytime.</p>
+      </div>
+    </div>
+
+    <!-- Success state -->
+    <div id="successContent" class="hidden text-center py-8">
+      <div class="w-16 h-16 rounded-full bg-primary/10 text-primary flex items-center justify-center mx-auto mb-6">
+        <span class="material-symbols-outlined text-[40px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+      </div>
+      <h2 class="font-headline text-2xl font-extrabold tracking-[-0.02em] text-on-surface mb-3">You're on the list!</h2>
+      <p class="text-on-surface-variant mb-8 leading-relaxed">We've received your request and will reach out within <strong class="text-on-surface">24 hours</strong> to schedule your free onboarding call.</p>
+      <button onclick="closeModal()" class="inline-flex items-center justify-center px-8 py-3 rounded-xl btn-gradient text-on-primary font-bold hover:shadow-[0_10px_30px_rgba(45,91,227,0.3)] transition-all duration-300">
+        Back to Website
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ======= JAVASCRIPT ======= -->
+<script>
+  // ---- Mobile menu ----
+  function toggleMobileMenu() {
+    const menu = document.getElementById('mobileMenu');
+    const icon = document.getElementById('menuIcon');
+    const isOpen = !menu.classList.contains('hidden');
+    menu.classList.toggle('hidden');
+    icon.textContent = isOpen ? 'menu' : 'close';
+  }
+  function closeMobileMenu() {
+    document.getElementById('mobileMenu').classList.add('hidden');
+    document.getElementById('menuIcon').textContent = 'menu';
+  }
+
+  // ---- Modal ----
+  let selectedPlan = '';
+  function openModal(plan) {
+    selectedPlan = plan || '';
+    document.getElementById('modal').classList.remove('hidden');
+    document.getElementById('formContent').classList.remove('hidden');
+    document.getElementById('successContent').classList.add('hidden');
+    document.getElementById('formError').classList.add('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    document.getElementById('modal').classList.add('hidden');
+    document.body.style.overflow = '';
+    // Reset form
+    ['field-name','field-business','field-type','field-email','field-phone','field-message'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  // ---- Form submission ----
+  async function submitLead() {
+    const btn = document.getElementById('submitBtn');
+    const label = document.getElementById('submitLabel');
+    const spinner = document.getElementById('submitSpinner');
+    const errorEl = document.getElementById('formError');
+
+    const payload = {
+      name: document.getElementById('field-name').value.trim(),
+      email: document.getElementById('field-email').value.trim(),
+      phone: document.getElementById('field-phone').value.trim(),
+      business: document.getElementById('field-business').value.trim(),
+      businessType: document.getElementById('field-type').value,
+      message: document.getElementById('field-message').value.trim(),
+      plan: selectedPlan
+    };
+
+    errorEl.classList.add('hidden');
+    btn.disabled = true;
+    label.textContent = 'Sending…';
+    spinner.classList.remove('hidden');
+
+    try {
+      const res = await fetch('/api/submit-lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+
+      if (data.success) {
+        document.getElementById('formContent').classList.add('hidden');
+        document.getElementById('successContent').classList.remove('hidden');
+      } else {
+        errorEl.textContent = data.error || 'Something went wrong. Please try again.';
+        errorEl.classList.remove('hidden');
+      }
+    } catch (err) {
+      errorEl.textContent = 'Could not connect to server. Please try again.';
+      errorEl.classList.remove('hidden');
+    } finally {
+      btn.disabled = false;
+      label.textContent = 'Claim My Free Website';
+      spinner.classList.add('hidden');
+    }
+  }
+
+  // ---- Load FAQs ----
+  async function loadFAQs() {
+    try {
+      const res = await fetch('/api/faq');
+      const data = await res.json();
+      const container = document.getElementById('faqContainer');
+      container.innerHTML = '';
+      data.faqs.forEach((faq, i) => {
+        const item = document.createElement('div');
+        item.className = 'bg-surface-container-lowest rounded-[20px] overflow-hidden ambient-shadow border border-outline-variant/10';
+        item.innerHTML = `
+          <button onclick="toggleFaq(${i})" class="w-full flex items-center justify-between px-7 py-5 text-left gap-4">
+            <span class="font-headline font-bold text-on-surface">${faq.q}</span>
+            <span id="faq-icon-${i}" class="material-symbols-outlined text-primary faq-icon flex-shrink-0">add</span>
+          </button>
+          <div id="faq-answer-${i}" class="faq-answer">
+            <p class="text-on-surface-variant px-7 pb-6 leading-relaxed">${faq.a}</p>
+          </div>
+        `;
+        container.appendChild(item);
+      });
+    } catch (e) {
+      console.error('FAQ load error:', e);
+    }
+  }
+
+  function toggleFaq(i) {
+    const answer = document.getElementById(`faq-answer-${i}`);
+    const icon = document.getElementById(`faq-icon-${i}`);
+    const isOpen = answer.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.faq-answer').forEach(el => el.classList.remove('open'));
+    document.querySelectorAll('.faq-icon').forEach(el => { el.classList.remove('open'); el.textContent = 'add'; });
+    // Open clicked if it was closed
+    if (!isOpen) {
+      answer.classList.add('open');
+      icon.classList.add('open');
+      icon.textContent = 'add';
+    }
+  }
+
+  loadFAQs();
+</script>
+</body>
+</html>
